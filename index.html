@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ログイン - 合否照会</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
+        .box { background: white; width: 320px; padding: 40px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #0055aa; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>合否照会ログイン</h2>
+        <input type="password" id="pass" placeholder="パスワードを入力">
+        <button onclick="check()">ログイン</button>
+    </div>
+    <script>
+        function check() {
+            if(document.getElementById('pass').value === "1234") { location.href = "info.html"; } 
+            else { alert("パスワードが違います"); }
+        }
+    </script>
+</body>
+</html>
