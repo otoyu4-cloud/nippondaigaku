@@ -2,19 +2,134 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>判定結果</title>
+    <title>合否照会結果 - 日本大学マイページ</title>
     <style>
-        body { font-family: serif; text-align: center; padding-top: 100px; }
-        .result { font-size: 4rem; font-weight: bold; margin: 40px 0; }
-        .msg { max-width: 500px; margin: auto; text-align: left; line-height: 2; border: 1px solid #eee; padding: 20px; }
+        body {
+            font-family: "MS PGothic", "Yu Gothic", "Meiryo", sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 上部の情報テーブル */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            border: 1px solid #004098; /* 青系の境界線 */
+        }
+
+        .info-table th {
+            background-color: #004098; /* 赤から濃い青に変更 */
+            color: white;
+            width: 40%;
+            padding: 12px;
+            font-weight: normal;
+            border: 1px solid #004098;
+            letter-spacing: 0.2em;
+        }
+
+        .info-table td {
+            padding: 12px;
+            border: 1px solid #004098;
+            font-size: 16px;
+        }
+
+        /* 合否表示ボックス */
+        .result-box {
+            border: 1px solid #004098;
+            padding: 30px;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: normal;
+            letter-spacing: 0.5em;
+            color: #333;
+        }
+
+        /* メッセージエリア */
+        .message-area {
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        /* 戻るボタン */
+        .btn-back {
+            display: inline-block;
+            background-color: #004098; /* 青系 */
+            color: white;
+            padding: 10px 60px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #002d6b;
+        }
+
+        /* 印刷用などの注意書き（おまけ） */
+        .note {
+            margin-top: 50px;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
     </style>
 </head>
 <body>
-    <h1>合否判定結果</h1>
-    <div class="result">不合格</div>
-    <div class="msg">
-        <p>慎重に選考いたしました結果、誠に残念ながら貴殿のご期待に沿いかねる結果となりました。</p>
-        <p>何卒ご了承くださいますようお願い申し上げます。</p>
+
+<div class="container">
+    <!-- 情報テーブル -->
+    <table class="info-table">
+        <tr>
+            <th>受験番号</th>
+            <td>19100198</td>
+        </tr>
+        <tr>
+            <th>入試区分</th>
+            <td>後期分割方式(2 教科型)</td>
+        </tr>
+        <tr>
+            <th>学部・学科</th>
+            <td>芸術学部 デザイン学科</td>
+        </tr>
+    </table>
+
+    <!-- 合否結果 -->
+    <div class="result-box">
+        不合格
     </div>
+
+    <!-- メッセージ -->
+    <div class="message-area">
+        <p>慎重に選考いたしました結果、誠に残念ながら<br>
+        貴殿のご期待に沿いかねる結果となりました。</p>
+        <p>受験番号 19100198 の方は、選外とされました。</p>
+    </div>
+
+    <!-- 戻るボタン -->
+    <div>
+        <a href="info.html" class="btn-back">戻る</a>
+    </div>
+
+    <div class="note">
+        ※この画面を印刷して保管することはできません。<br>
+        ※合否確認期間を過ぎると、この画面を表示することはできなくなります。
+    </div>
+</div>
+
 </body>
 </html>

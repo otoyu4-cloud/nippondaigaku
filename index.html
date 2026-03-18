@@ -2,25 +2,242 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>ログイン - 合否照会</title>
+    <title>日本大学マイページ - ログイン</title>
     <style>
-        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
-        .box { background: white; width: 320px; padding: 40px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); text-align: center; }
-        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background: #0055aa; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        body {
+            /* 全体的に少し「硬い」フォントを指定 */
+            font-family: "MS PGothic", "Yu Gothic", "Meiryo", sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ヘッダー部分 */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px 10px 50px;
+            background-color: #fff;
+        }
+
+        /* 【ここを修正】ロゴ部分のフォントと間隔を画像に寄せました */
+        .site-logo {
+            font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+            font-size: 28px;
+            font-weight: 500; /* 太すぎず細すぎず */
+            color: #000;
+            letter-spacing: 0.8em; /* 文字間隔をかなり広く設定 */
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+
+        .site-settings {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .size-btn, .color-btn {
+            background-color: #d1d1d1;
+            border: 1px solid #999;
+            padding: 2px 12px;
+            cursor: pointer;
+            border-radius: 2px;
+            color: #333;
+        }
+
+        .active-btn {
+            background-color: #5588cc;
+            color: white;
+            border-color: #4477bb;
+        }
+
+        /* 赤い太線 */
+        .red-line {
+            height: 4px;
+            background-color: #cc0000;
+            width: 100%;
+            border: none;
+            margin: 0;
+        }
+
+        .login-main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .login-title-bar {
+            background-color: #0052a4;
+            color: white;
+            padding: 12px 20px;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .login-outer-box {
+            border: 1px solid #ccc;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* 内側のログインフォーム枠 */
+        .login-inner-content {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .form-title {
+            font-size: 18px;
+            border-left: 5px solid #000;
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-desc {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .form-warning {
+            color: #ee0000;
+            font-size: 14px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .input-row label {
+            width: 150px;
+            font-size: 14px;
+        }
+
+        .input-row input {
+            width: 250px;
+            padding: 5px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+        }
+
+        .dotted-line {
+            border-top: 1px dotted #ccc;
+            margin: 20px 0;
+        }
+
+        .button-area {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-btn {
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+            color: white;
+            border: 1px solid #2471a3;
+            padding: 10px 60px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .login-btn::after {
+            content: "▶";
+            font-size: 10px;
+            position: absolute;
+            right: 15px;
+            top: 14px;
+        }
+
+        .forgot-link {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .first-time-section {
+            margin-top: 40px;
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+        }
+
+        a { color: #0000ee; }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h2>合否照会ログイン</h2>
-        <input type="password" id="pass" placeholder="パスワードを入力">
-        <button onclick="check()">ログイン</button>
+
+<header class="site-header">
+    <div class="site-logo">日本大学マイページ</div>
+    <div class="site-settings">
+        <div class="setting-item">
+            <span>文字サイズ</span>
+            <button class="size-btn">小</button>
+            <button class="size-btn active-btn">中</button>
+            <button class="size-btn">大</button>
+        </div>
+        <div class="setting-item">
+            <span>サイトカラー</span>
+            <button class="color-btn">薄い</button>
+            <button class="color-btn active-btn">標準</button>
+            <button class="color-btn">濃い</button>
+        </div>
     </div>
-    <script>
-        function check() {
-            if(document.getElementById('pass').value === "1234") { location.href = "info.html"; } 
-            else { alert("パスワードが違います"); }
-        }
-    </script>
+</header>
+<div class="red-line"></div>
+
+<main class="login-main">
+    <div class="login-title-bar">
+        マイページログイン
+    </div>
+    <div class="login-outer-box">
+        <div class="login-inner-content">
+            <h2 class="form-title">ログイン</h2>
+            <p class="form-desc">メールアドレス、パスワードを入力してください。</p>
+            <p class="form-warning">１つのメールアドレスで複数人のご利用はできません。</p>
+            
+            <div class="input-row">
+                <label>メールアドレス</label>
+                <input type="text" id="email">
+            </div>
+            
+            <div class="dotted-line"></div>
+            
+            <div class="input-row">
+                <label>パスワード</label>
+                <input type="password" id="pass">
+            </div>
+            
+            <div class="button-area">
+                <button class="login-btn" onclick="login()">ログイン</button>
+                <p class="forgot-link">パスワードを忘れた方は <a href="#">こちら</a> から</p>
+            </div>
+
+            <div class="first-time-section">
+                <h2 class="form-title">マイページを初めてご登録の方</h2>
+                <p class="form-desc">初めてマイページをご登録の方は <a href="#">こちら</a> よりお願いします。</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    function login() {
+        window.location.href = "info.html";
+    }
+</script>
+
 </body>
 </html>
