@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>受験一覧 - 合否照会</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #f4f7f7;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            min-height: 110vh;
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .title-bar {
+            background-color: #e6f7f7;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            color: #00b5ad;
+            margin-bottom: 20px;
+        }
+
+        /* カードデザイン */
+        .card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            padding: 25px;
+        }
+
+        /* 大学名（ロゴなし・テキストのみ） */
+        .uni-name-header {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .warning-text {
+            color: #ee0000;
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* 情報テーブル */
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #eee;
+        }
+
+        .detail-table th, .detail-table td {
+            border: 1px solid #eee;
+            padding: 12px 15px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .detail-table th {
+            background-color: #fafafa;
+            width: 180px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        /* 合否ステータス */
+        .result-status {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .status-text {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 0.5em;
+            color: #333;
+        }
+
+        .id-code {
+            font-size: 12px;
+            color: #999;
+            word-break: break-all;
+        }
+
+        /* フッターエリア */
+        .footer-area {
+            text-align: center;
+            margin-top: 50px;
+            border-top: 1px solid #ddd;
+            padding-top: 30px;
+            padding-bottom: 80px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background-color: #9999aa;
+            color: white;
+            padding: 12px 100px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-page-top {
+            display: block;
+            margin: 30px auto;
+            background: none;
+            border: none;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="main-title">受験一覧</h1>
+    <div class="title-bar">合否照会</div>
+
+    <!-- 大学情報カード -->
+    <div class="card">
+        <div class="uni-name-header">京都産業大学</div>
+        <p class="warning-text">画面や合格証明書等を偽造・改ざんした場合は法的措置を取ることがあります</p>
+        
+        <table class="detail-table">
+            <tr>
+                <th>受験番号</th>
+                <td>13864</td>
+            </tr>
+            <tr>
+                <th>受験内容</th>
+                <td>
+                    学部：理工学部<br>
+                    入試制度：一般選抜<br>
+                    学科・学系：建築学科<br>
+                    W：033003250226053308290353
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- 合否結果カード -->
+    <div class="card">
+        <div class="result-status">
+            <div class="status-text">不合格</div>
+            <div class="id-code">ID:TjusCDozMp/fi6r910pxHxePnIMinPyHugPvOvNETLU=</div>
+        </div>
+    </div>
+
+    <!-- 出願番号・開示期間カード -->
+    <div class="card">
+        <div style="font-size: 14px; line-height: 1.8;">
+            <span style="font-weight:bold;">[出願番号]</span><br>
+            335387<br><br>
+            <span style="font-weight:bold;">&lt;開示期間&gt;</span><br>
+            2026年3月2日～2026年4月17日
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer-area">
+        <a href="info.html" class="btn-back">戻る</a>
+        <button class="btn-page-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+            ▲ PAGE TOP
+        </button>
+    </footer>
+</div>
+
+</body>
+</html>
